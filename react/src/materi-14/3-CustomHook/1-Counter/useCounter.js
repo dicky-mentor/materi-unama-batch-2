@@ -1,0 +1,16 @@
+import { useState } from 'react';
+
+export default function useCounter(initialValue) {
+  const [count, setCount] = useState(initialValue);
+
+  const increment = () => setCount((countPrev) => countPrev + 1);
+  const decrement = () => setCount((countPrev) => countPrev - 1);
+  const reset = () => setCount(0);
+
+  return {
+    count,
+    increment,
+    decrement,
+    reset,
+  };
+}
